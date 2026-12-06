@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>設定 - 家計簿アプリ</title>
+  <link rel="stylesheet" href="CSS/style.css">
+  <script src="JS/settings.js" defer></script>\n</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="sidebar-brand" href="index.html"><span class="brand-mark">家</span><span>家計簿アプリ</span></a>
+      <nav class="sidebar-nav" aria-label="メインメニュー">
+        <a class="nav-link " href="index.html"><span class="nav-icon">▦</span>ダッシュボード</a>
+        <a class="nav-link " href="transactions.html"><span class="nav-icon">☷</span>取引管理</a>
+        <a class="nav-link" href="transactions.html#csvPanel"><span class="nav-icon">⇧</span>CSVインポート</a>
+        <a class="nav-link" href="csv-export.html"><span class="nav-icon">⇩</span>CSV出力</a>
+        <a class="nav-link active" href="settings.html"><span class="nav-icon">⚙</span>設定</a>
+      </nav>
+      <div class="sidebar-footer">PERSONAL FINANCE</div>
+    </aside>
+    <main class="main-content">
+      <div class="page-content">
+<header class="page-header"><p class="eyebrow">PERSONAL FINANCE</p><h1>設定</h1><p class="lead">集計期間や分類など、アプリ全体の設定を管理します。</p></header>
+<section class="panel settings-panel">
+  <h2>集計期間の設定</h2>
+  <p class="note">給与日を基準に、月度の集計期間を計算します。設定を変更しても取引データは変更されません。</p>
+  <form id="settingsForm">
+    <div class="settings-grid">
+      <label for="salaryDay">給与日</label>
+      <div class="settings-control"><select id="salaryDay" required></select><span>日</span></div>
+      <label for="adjustHoliday">休日の場合</label>
+      <select id="adjustHoliday">
+        <option value="true">前営業日に繰り上げ（土日・日本の祝日を考慮）</option>
+        <option value="false">調整しない</option>
+      </select>
+    </div>
+    <div class="settings-actions"><button type="submit" id="saveSettings">設定を保存</button><span id="settingsStatus" class="status" role="status" aria-live="polite"></span></div>
+  </form>
+</section>
+<section class="panel fixed-cost-settings-panel">
+  <h2>固定費登録</h2>
+  <p class="note">毎月の固定費を登録します。口座は「口座引き落とし」で取引へ登録されます。登録日は月度内の日付となり、土日祝日の扱いを選べます。</p>
+  <form id="fixedCostForm" class="fixed-cost-form">
+    <label>内容 <input id="fixedCostDescription" maxlength="100" required placeholder="例：家賃"></label>
+    <label>金額（円） <input id="fixedCostAmount" type="number" min="1" step="1" required placeholder="例：80000"></label>
+    <label>費目 <select id="fixedCostCategory" required></select></label>
+    <label>登録日 <span class="fixed-cost-day"><select id="fixedCostDay" required></select><span>日</span></span></label>
+    <label>土日祝日の時 <select id="fixedCostHolidayAdjust"><option value="before">前倒し</option><option value="after">後ろ倒し</option><option value="none">調整しない</option></select></label>
+    <button id="fixedCostSubmit" type="submit">固定費を追加</button>
+  </form>
+  <p id="fixedCostSettingsStatus" class="status" role="status" aria-live="polite"></p>
+  <div class="category-table-wrap"><table class="category-settings-table fixed-cost-table"><thead><tr><th>内容</th><th>金額</th><th>費目</th><th>登録日</th><th>土日祝日の時</th><th>操作</th></tr></thead><tbody id="fixedCostSettingsBody"><tr><td colspan="6">読み込み中...</td></tr></tbody></table></div>
+</section>
+<section class="panel category-settings-panel">
+  <h2>費目マスター管理</h2>
+  <p class="note">費目ごとの集計グループとグラフの色を設定します。費目名を変更すると、過去の取引にも新しい名前が反映されます。</p>
+  <div class="category-add-form">
+    <label>新しい費目 <input id="newCategoryName" maxlength="40" placeholder="例：カフェ"></label>
+    <label>支出目的 <select id="newCategoryPurpose"><option>消費</option><option>浪費</option><option>投資</option></select></label>
+    <label>支出タイプ <select id="newCategoryType"><option>固定費</option><option selected>変動費</option></select></label>
+    <label>集計グループ <select id="newCategoryGroup"><option>食費</option><option>娯楽費</option><option selected>その他変動費</option><option>集計対象外</option></select></label>
+    <label>色 <input id="newCategoryColor" type="color" value="#247ba0"></label>
+    <button type="button" id="addCategoryButton">費目を追加</button>
+  </div>
+  <p id="categorySettingsStatus" class="status" role="status" aria-live="polite"></p>
+  <div class="category-table-wrap"><table class="category-settings-table"><thead><tr><th>費目</th><th>支出目的</th><th>支出タイプ</th><th>グラフ分類</th><th>色</th><th>操作</th></tr></thead><tbody id="categorySettingsBody"><tr><td colspan="6">読み込み中...</td></tr></tbody></table></div>
+</section>
+<section class="panel period-preview">
+  <h2>集計期間の計算確認</h2>
+  <p class="note">年月を選ぶと、その月度の開始日・終了日と次回給与日を表示します。</p>
+  <div class="period-controls"><label for="previewMonth">確認する月度</label><input type="month" id="previewMonth"></div>
+  <div id="periodResult" class="period-result"><p class="empty">設定を読み込んでいます...</p></div>
+</section>      </div>
+    </main>
+  </div>
+<script src="JS/heartbeat.js"></script>
+</body>
+</html>

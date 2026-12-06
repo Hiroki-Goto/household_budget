@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Suica・Viewカード CSV生成 - 家計簿アプリ</title>
+<link rel="stylesheet" href="CSS/export_csv.css">
+</head>
+<body>
+<div class="app-shell"><aside class="sidebar"><a class="sidebar-brand" href="index.html"><span class="brand-mark">家</span><span>家計簿アプリ</span></a><nav class="sidebar-nav" aria-label="メインメニュー"><a class="nav-link" href="index.html"><span class="nav-icon">▦</span>ダッシュボード</a><a class="nav-link" href="transactions.html"><span class="nav-icon">☷</span>取引管理</a><a class="nav-link" href="transactions.html#csvPanel"><span class="nav-icon">⇧</span>CSVインポート</a><a class="nav-link active" href="csv-export.html"><span class="nav-icon">⇩</span>CSV出力</a><a class="nav-link" href="settings.html"><span class="nav-icon">⚙</span>設定</a></nav><div class="sidebar-footer">PERSONAL FINANCE</div></aside><main class="main-content"><div class="page-content"><main class="wrap">
+<h1>Suica・Viewカード CSV生成</h1>
+<p><a href="csv-export.html">CSV出力メニューへ戻る</a></p>
+<p class="sub">Suica・Viewカードの利用履歴を取り込み、自動分類してCSVに保存します。</p>
+
+<section class="panel">
+  <div class="row"><div><label for="year">Suicaの対象年</label><input id="year" type="number" value="2026" min="2000" max="2100"></div>
+  <div class="note">Suicaの履歴には月日のみ含まれるため、年を指定してください。</div></div>
+  <div class="tabs">
+    <button class="tab active" data-kind="suica"><span>モバイルSuica</span><small class="tab-latest">最新取得日 <strong id="suicaImportLatestDate">—</strong></small></button>
+    <button class="tab" data-kind="view"><span>Viewカード</span><small class="tab-latest">最新取得日 <strong id="viewImportLatestDate">—</strong></small></button>
+  </div>
+  <div id="suicaPane">
+    <label for="suicaText">Suicaの利用履歴を貼り付け</label>
+    <textarea id="suicaText" placeholder="会員メニューの利用履歴をコピーして貼り付けます。"></textarea>
+    <p class="note">入退場の駅情報、利用額を解析します。チャージは資金移動として扱い、支出合計には含めません。</p>
+  </div>
+  <div id="viewPane" class="hidden">
+    <label for="viewText">Viewカードの明細を貼り付け</label>
+    <textarea id="viewText" placeholder="Web明細をコピーして貼り付けます。"></textarea>
+    <p class="note">カード番号は保存しません。Suicaチャージ・オートチャージは資金移動として扱います。</p>
+  </div>
+  <div class="row actions">
+    <button class="btn" id="parse">内容を解析して確認</button>
+    <button class="btn secondary" id="clear">入力をクリア</button>
+    <span id="message" class="note" aria-live="polite"></span>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="row between">
+    <div><h2>取り込み確認</h2><p class="note">自動分類された費目は、必要に応じて変更できます。</p></div>
+    <button class="btn" id="download" disabled>CSVをダウンロード</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><small>取引件数</small><strong id="count">0件</strong></div>
+    <div class="stat"><small>支出合計（資金移動を除く）</small><strong id="total">0円</strong></div>
+    <div class="stat"><small>資金移動</small><strong id="transfers">0件</strong></div>
+    <div class="stat"><small>未分類</small><strong id="uncategorized">0件</strong></div>
+  </div>
+  <div class="tablewrap">
+    <table><thead><tr><th>日付</th><th>サービス</th><th>利用先・内容</th><th>金額</th><th>取引区分</th><th>支出目的</th><th>支出タイプ</th><th>費目</th><th>予算枠</th><th>コメント</th></tr></thead>
+    <tbody id="tbody"><tr><td colspan="10" class="note">まだデータはありません。</td></tr></tbody></table>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>費目マスター</h2>
+  <p class="note">今回の初期設定です。変動費・固定費・資産形成の3ジャンルで管理します。</p>
+  <div id="master" class="master-grid"></div>
+</section>
+<p class="footer">費目マスターはこのPC上のSQLiteデータベースから取得します。入力した明細はCSV出力までブラウザ内で処理し、CSVはブラウザのダウンロード先に保存されます。</p>
+</main></div></main></div>
+<!-- ルールファイルの切り替え：通常利用では personal を有効にし、release 時は2行を入れ替えて template を有効にしてください。 -->
+<script src="JS/view_rules.personal.js"></script>
+<!-- <script src="JS/view_rules.release.template.js"></script> -->
+<script src="JS/export_csv.js"></script>
+<script src="JS/heartbeat.js"></script>
+</body></html>

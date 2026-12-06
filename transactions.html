@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>取引管理 - 家計簿アプリ</title>
+  <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="sidebar-brand" href="index.html"><span class="brand-mark">家</span><span>家計簿アプリ</span></a>
+      <nav class="sidebar-nav" aria-label="メインメニュー">
+        <a class="nav-link " href="index.html"><span class="nav-icon">▦</span>ダッシュボード</a>
+        <a class="nav-link active" href="transactions.html"><span class="nav-icon">☷</span>取引管理</a>
+        <a class="nav-link" href="transactions.html#csvPanel"><span class="nav-icon">⇧</span>CSVインポート</a>
+        <a class="nav-link" href="csv-export.html"><span class="nav-icon">⇩</span>CSV出力</a>
+        <a class="nav-link " href="settings.html"><span class="nav-icon">⚙</span>設定</a>
+      </nav>
+      <div class="sidebar-footer">PERSONAL FINANCE</div>
+    </aside>
+    <main class="main-content">
+      <div class="page-content">
+<header class="page-header"><p class="eyebrow">PERSONAL FINANCE</p><h1>取引管理</h1><p class="lead">取引の手動登録、CSVインポート、一覧の編集・削除を行います。</p></header>
+<section class="import-date-summary" aria-label="カード・電子マネーの最新取得日" aria-live="polite">
+  <article class="import-date-card"><span>Viewカード</span><strong id="viewLatestDate">—</strong></article>
+  <article class="import-date-card"><span>Suica</span><strong id="suicaLatestDate">—</strong></article>
+</section>
+<section class="panel input-panel"><details class="registration-accordion">
+      <summary><span><strong>取引を登録</strong><small>手動入力またはCSVインポートを選択できます。</small></span></summary>
+      <div class="registration-content">
+      <div class="input-tabs" role="tablist" aria-label="取引登録方法">
+        <button type="button" class="input-tab active" id="manualTab" role="tab" aria-selected="true" aria-controls="manualPanel">手動入力</button>
+        <button type="button" class="input-tab" id="fixedCostTab" role="tab" aria-selected="false" aria-controls="fixedCostPanel">固定費登録</button>
+        <button type="button" class="input-tab" id="csvTab" role="tab" aria-selected="false" aria-controls="csvPanel">CSVインポート</button>
+      </div>
+      <div id="manualPanel" class="tab-panel" role="tabpanel" aria-labelledby="manualTab">
+        <div class="tab-content">
+<div class="section-heading">
+        <div><h2>手動で取引を登録</h2><p class="note">現金での支出や、給与・還付金などの収入を登録できます。摘要は任意です。</p></div>
+      </div>
+      <form id="manualEntryForm" class="manual-form">
+        <div class="manual-grid">
+          <label>日付<input id="manualDate" type="date" required></label>
+          <label>取引区分<select id="manualTransactionType"><option value="支出">支出</option><option value="収入">収入</option></select></label>
+          <label>金額（円）<input id="manualAmount" type="number" min="1" step="1" placeholder="例：1500" required></label>
+          <label>サービス・口座<input id="manualService" type="text" value="現金" required></label>
+          <label>分類<select id="manualCategory" required></select></label>
+          <label>予算枠<select id="manualBudget"><option>通常</option><option>特別費</option><option>予備費</option><option>未設定</option></select></label>
+          <label class="manual-wide">摘要（任意）<input id="manualDescription" type="text" placeholder="例：スーパーで買い物／11月分給与"></label>
+          <label class="manual-wide">コメント（任意）<input id="manualComment" type="text" placeholder="補足があれば入力"></label>
+        </div>
+        <p id="manualStatus" class="status" role="status" aria-live="polite"></p>
+        <button id="manualSubmit" type="submit">取引を登録</button>
+      </form>
+        </div>
+      </div>
+      <div id="fixedCostPanel" class="tab-panel" role="tabpanel" aria-labelledby="fixedCostTab" hidden>
+        <div class="tab-content">
+          <div class="section-heading"><div><h2>月度の固定費登録</h2><p class="note">設定画面で登録した固定費の登録状況を確認し、選択した月度の取引にまとめて登録します。</p></div></div>
+          <div class="month-picker fixed-cost-month-picker"><button id="previousFixedCostMonth" type="button" class="secondary-button" aria-label="前の月度">‹</button><input id="fixedCostMonth" type="month" aria-label="固定費を登録する月度"><button id="nextFixedCostMonth" type="button" class="secondary-button" aria-label="次の月度">›</button></div>
+          <p id="fixedCostPeriodLabel" class="period-label"></p>
+          <p id="fixedCostStatus" class="status" role="status" aria-live="polite">固定費の登録状況を読み込んでいます...</p>
+          <div class="table-wrap"><table class="fixed-cost-status-table"><thead><tr><th>内容</th><th>金額</th><th>費目</th><th>登録日</th><th>状態</th></tr></thead><tbody id="fixedCostStatusBody"><tr><td colspan="5" class="empty">読み込み中...</td></tr></tbody></table></div>
+          <div class="settings-actions"><button id="registerFixedCostsButton" type="button">この月度の固定費を登録</button></div>
+        </div>
+      </div>
+      <div id="csvPanel" class="tab-panel" role="tabpanel" aria-labelledby="csvTab" hidden>
+        <div class="tab-content">
+<h2>CSVインポート</h2>
+      <p class="note">export_csv.jsで出力した11列のCSVを選択してください。まず内容を確認し、その後DBに登録します。</p>
+      <div class="import-controls">
+        <input id="csvFile" type="file" accept=".csv,text/csv">
+        <button id="previewCsvButton" type="button">CSVを読み込んで確認</button>
+        <button id="resetImportButton" type="button" class="secondary-button">リセット</button>
+        <button id="commitImportButton" type="button" disabled>確認したデータをDBに登録</button>
+      </div>
+      <p id="importStatus" class="status" role="status" aria-live="polite"></p>
+      <p id="importPreviewCount" class="record-count"></p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>日付</th><th>サービス</th><th>利用先・内容</th>
+              <th>金額</th><th>取引区分</th><th>費目</th><th>取り込み判定</th>
+            </tr>
+          </thead>
+          <tbody id="importPreviewBody">
+            <tr><td colspan="7" class="empty">CSVを選択して「CSVを読み込んで確認」を押してください。</td></tr>
+          </tbody>
+        </table>
+      </div>
+        </div>
+      </div>
+      </div>
+    </details></section><section class="panel">
+      <div class="section-heading">
+        <div>
+          <h2>取引一覧</h2>
+          <div class="month-picker transaction-month-picker"><button id="previousTransactionMonth" type="button" class="secondary-button" aria-label="前の月度">‹</button><input id="transactionMonth" type="month" aria-label="表示する月度"><button id="nextTransactionMonth" type="button" class="secondary-button" aria-label="次の月度">›</button></div>
+          <p id="transactionPeriodLabel" class="period-label"></p>
+          <p id="recordCount" class="record-count">データを読み込んでいます...</p>
+          <label class="filter-check"><input id="unclassifiedOnly" type="checkbox"> 資金移動を除き、費目が「未分類」の取引だけ表示</label>
+        </div>
+        <button id="reloadButton" type="button">再読み込み</button>
+      </div>
+      <p id="loadStatus" class="status" role="status" aria-live="polite">SQLiteからデータを取得しています...</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>日付</th><th>サービス</th><th>利用先・内容</th><th>金額</th>
+              <th>取引区分</th><th>支出目的</th><th>支出タイプ</th><th>費目</th>
+              <th>予算枠</th><th>コメント</th><th>データソース</th><th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="transactionTableBody">
+            <tr><td colspan="12" class="empty">読み込み中...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section><p class="footnote">CSVはこのPC内で処理されます。DBへの登録は確認ボタンを押した後に行われます。</p><div class="modal-host"><div id="switchEditModal" class="modal-backdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="switchModalTitle">
+      <h2 id="switchModalTitle">別の取引を編集しますか？</h2>
+      <p>現在の編集内容をどうしますか？</p>
+      <label class="preference-check">
+        <input id="dontAskAgain" type="checkbox">
+        次回からこの確認を表示しない（未保存の変更は破棄して移動します）
+      </label>
+      <div class="modal-actions">
+        <button id="cancelSwitchButton" type="button" class="secondary-button">キャンセル</button>
+        <button id="discardAndSwitchButton" type="button" class="danger-button">破棄して移動</button>
+        <button id="saveAndSwitchButton" type="button">保存して移動</button>
+      </div>
+    </section></div><script src="JS/app.js"></script>      </div>
+    </main>
+  </div>
+<script src="JS/heartbeat.js"></script>
+</body>
+</html>

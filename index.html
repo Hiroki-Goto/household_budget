@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ダッシュボード - 家計簿アプリ</title>
+  <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="sidebar-brand" href="index.html"><span class="brand-mark">家</span><span>家計簿アプリ</span></a>
+      <nav class="sidebar-nav" aria-label="メインメニュー">
+        <a class="nav-link active" href="index.html"><span class="nav-icon">▦</span>ダッシュボード</a>
+        <a class="nav-link " href="transactions.html"><span class="nav-icon">☷</span>取引管理</a>
+        <a class="nav-link" href="transactions.html#csvPanel"><span class="nav-icon">⇧</span>CSVインポート</a>
+        <a class="nav-link" href="csv-export.html"><span class="nav-icon">⇩</span>CSV出力</a>
+        <a class="nav-link " href="settings.html"><span class="nav-icon">⚙</span>設定</a>
+      </nav>
+      <div class="sidebar-footer">PERSONAL FINANCE</div>
+    </aside>
+    <main class="main-content">
+      <div class="page-content">
+<header class="page-header"><p class="eyebrow">PERSONAL FINANCE</p><h1>ダッシュボード</h1><p class="lead">給与日を基準に、収入・支出とお金の流れを確認できます。</p></header>
+<section class="panel" id="monthlyDashboard">
+  <div class="section-heading"><div><h2>月度の収支</h2><p class="note">給与日から次回給与日の前日までを集計します。</p></div>
+    <div class="month-picker"><button id="dashboardReload" type="button" class="secondary-button">再読み込み</button><button id="previousMonth" type="button" class="secondary-button" aria-label="前の月">‹</button><input id="summaryMonth" type="month" aria-label="集計する給与月"><button id="nextMonth" type="button" class="secondary-button" aria-label="次の月">›</button></div>
+  </div>
+  <p id="periodLabel" class="period-label">集計期間を確認しています...</p><p id="dashboardStatus" class="status" role="status" aria-live="polite">集計データを読み込んでいます...</p>
+  <div class="summary-cards"><div class="summary-card"><span>収入合計</span><strong id="monthlyIncome" class="positive">0円</strong></div><div class="summary-card"><span>支出合計</span><strong id="monthlyExpense">0円</strong></div><div class="summary-card balance-card"><span>収支差額</span><strong id="monthlyBalance">0円</strong></div></div>
+  <div class="dashboard-grid"><section class="dashboard-card"><h3>収入内訳</h3><div id="incomeBreakdown" class="donut-layout"><p class="empty">読み込み中...</p></div></section><section class="dashboard-card"><h3>費目内訳</h3><div id="expenseBreakdown" class="donut-layout"><p class="empty">読み込み中...</p></div></section><section class="dashboard-card"><h3>支出目的内訳</h3><div id="typeBreakdown" class="donut-layout"><p class="empty">読み込み中...</p></div></section></div>
+  <div class="trend-grid">
+    <section class="dashboard-card trend-card"><h3>食費推移</h3><p class="note">コンビニ・酒・外食・自販機・食材など</p><div id="foodTrend" class="stacked-chart"><p class="empty">読み込み中...</p></div></section>
+    <section class="dashboard-card trend-card"><h3>娯楽費推移</h3><p class="note">娯楽費グループに設定した費目</p><div id="entertainmentTrend" class="stacked-chart"><p class="empty">読み込み中...</p></div></section>
+    <section class="dashboard-card trend-card"><h3>その他変動費推移</h3><p class="note">その他変動費グループに設定した費目</p><div id="otherVariableTrend" class="stacked-chart"><p class="empty">読み込み中...</p></div></section>
+  </div>
+  <section class="dashboard-card trend-card"><div class="section-heading"><div><h3>月別収支推移</h3><p class="note">直近6か月度の収入と支出</p></div><div class="trend-legend"><span><i class="income-dot"></i>収入</span><span><i class="expense-dot"></i>支出</span></div></div><div id="monthlyTrend" class="trend-chart"><p class="empty">読み込み中...</p></div></section>
+  <section class="category-summary"><h3>費目別支出</h3><p class="note">金額は支出合計に対する割合です。資金移動は含みません。</p><div id="categoryBreakdown"><p class="empty">集計データを読み込んでいます...</p></div></section>
+</section><script src="JS/dashboard.js"></script>      </div>
+    </main>
+  </div>
+<script src="JS/heartbeat.js"></script>
+</body>
+</html>
